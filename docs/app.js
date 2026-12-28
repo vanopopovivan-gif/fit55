@@ -624,3 +624,11 @@
   $('setVoice').checked = !!state.settings.voice;
   $('verLine').textContent = 'Зарядка 55+ · версия 1.0.0 · работает без интернета';
 })();
+
+// Офлайн-режим: регистрируем service worker, чтобы приложение
+// работало без интернета после первого открытия.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => {});
+  });
+}
