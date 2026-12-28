@@ -1,6 +1,6 @@
 /* Service worker: полностью офлайн-оболочка «Зарядка 55+».
    Отметки и прогресс хранятся только в localStorage и никуда не отправляются. */
-const CACHE = 'fit55-v2';
+const CACHE = 'fit55-v3';
 
 const SHELL = [
   './',

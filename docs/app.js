@@ -408,7 +408,10 @@
     $('timerEx').textContent = session.title + ' — ' + p.name;
     $('timerPhase').textContent = p.label + ' · ' + p.sub;
     $('timerCount').textContent = session.left;
-    $('timerRep').textContent = 'Упражнение ' + (session.idx + 1) + ' из ' + session.phases.length;
+    var exIds = session.items.map(function (it) { return it.ex; });
+    var exNo = exIds.indexOf(p.ex) + 1;
+    $('timerRep').textContent = 'Упражнение ' + exNo + ' из ' + session.items.length +
+      ' · шаг ' + (session.idx + 1) + ' из ' + session.phases.length;
     $('timerTotal').textContent = 'Всего примерно ' + Math.round(session.total / 60) + ' мин';
     var done = session.total - remainingTotal();
     $('timerBar').style.width = Math.max(0, Math.min(100, Math.round(done / session.total * 100))) + '%';
